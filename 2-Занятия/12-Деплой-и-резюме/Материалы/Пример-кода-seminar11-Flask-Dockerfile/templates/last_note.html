@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Последняя новость</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+      }
+      .note {
+        border-left: 4px solid #2196f3;
+        padding-left: 15px;
+        margin-top: 20px;
+      }
+      .date {
+        color: gray;
+        font-size: 0.9em;
+      }
+      .empty {
+        color: #f44336;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Последняя новость</h1>
+    {% if note %}
+    <div class="note">
+      <div class="date">{{ note.datetime }}</div>
+      <p>{{ note.content }}</p>
+    </div>
+    {% else %}
+    <div class="empty">Пока нет ни одной заметки.</div>
+    {% endif %}
+    <p>
+      <a href="/">Добавить новость</a> |
+      <a href="/api/all_notes">Все новости</a>
+    </p>
+  </body>
+</html>

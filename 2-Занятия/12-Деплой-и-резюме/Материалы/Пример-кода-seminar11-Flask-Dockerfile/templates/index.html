@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Добавить новость</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+      }
+      textarea {
+        width: 100%;
+        max-width: 500px;
+        height: 150px;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+      }
+      .message {
+        margin-top: 20px;
+        color: green;
+      }
+      .error {
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Добавить новость</h1>
+    <form id="newsForm">
+      <textarea
+        name="content"
+        placeholder="Введите текст заметки..."
+        required
+      ></textarea
+      ><br /><br />
+      <button type="submit">Отправить</button>
+    </form>
+    <div id="response"></div>
+
+    <script>
+      const form = document.getElementById("newsForm");
+      const responseDiv = document.getElementById("response");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const content = form.content.value.trim();
+        if (!content) {
+          responseDiv.innerHTML =
+            '<div class="error">Текст не может быть пустым</div>';
+          return;
+        }
+
+        try {
+          const res = await fetch("/api/create_note", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ content: content }),
+          });
+          const data = await res.json();
+          if (res.ok) {
+            responseDiv.innerHTML =
+              '<div class="message">Новость успешно добавлена!</div>';
+            form.reset();
+          } else {
+            responseDiv.innerHTML = `<div class="error">Ошибка: ${data.error || "Неизвестная ошибка"}</div>`;
+          }
+        } catch (err) {
+          responseDiv.innerHTML =
+            '<div class="error">Ошибка соединения с сервером</div>';
+        }
+      });
+    </script>
+  </body>
+</html>

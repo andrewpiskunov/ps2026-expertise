@@ -1,0 +1,7 @@
+openpyxl>=3.1.0
+reportlab>=4.0.0
+charset-normalizer==3.4.4
+et_xmlfile==2.0.0
+openpyxl==3.1.5
+pillow==12.1.0
+reportlab==4.4.9

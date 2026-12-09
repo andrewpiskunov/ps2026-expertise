@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>New</title>
+    </head>
+    <body>
+        <h1>All notes</h1>
+        <ul>
+            {% for note in content %}
+            <li>{{ note }}</li>
+            {% endfor %}
+        </ul>
+        <h1>Create note</h1>
+        <form>
+            <input type="text" id="noteContent" placeholder="Текст заметки">
+            <button id="sendBtn">Создать</button>
+            <script>
+                document.getElementById('sendBtn').addEventListener('click', async () => {
+                    const content = document.getElementById('noteContent').value;
+
+                    await fetch('http://localhost:8080/api/create_note', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ content: content })
+                    });
+                });
+            </script>
+        </form>
+    </body>
+</html>

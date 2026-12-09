@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Все новости</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+      }
+      .note {
+        border-bottom: 1px solid #ccc;
+        padding: 15px 0;
+      }
+      .date {
+        color: gray;
+        font-size: 0.9em;
+      }
+      .empty {
+        color: #f44336;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Все новости (в порядке появления)</h1>
+    {% if notes %} {% for note in notes %}
+    <div class="note">
+      <div class="date">{{ note.datetime }}</div>
+      <p>{{ note.content }}</p>
+    </div>
+    {% endfor %} {% else %}
+    <div class="empty">Пока нет ни одной заметки.</div>
+    {% endif %}
+    <p>
+      <a href="/">Добавить новость</a> |
+      <a href="/api/last_note">Последняя новость</a>
+    </p>
+  </body>
+</html>
